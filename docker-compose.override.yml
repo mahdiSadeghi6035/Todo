@@ -1,0 +1,19 @@
+services:
+  todo:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - "ConnectionStrings:Default=Server=tododb;Database=tododb;User Id=sa;Password=Aa13846035;Encrypt=False"
+    ports:
+      - "80:8080"
+    depends_on:
+        - tododb
+  tododb:
+     container_name: tododb
+     ports:
+       - "8005:1433"
+     environment:
+          ACCEPT_EULA: "Y"
+          SA_PASSWORD: "Aa13846035"
+     volumes:
+          - sqlserver_data:/var/opt/mssq

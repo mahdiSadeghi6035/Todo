@@ -1,0 +1,11 @@
+services:
+  todo:
+    image: $todo
+    build:
+      context: .
+      dockerfile: src/Api/Api/Dockerfile
+  tododb:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+
+volumes:
+  sqlserver_data:
